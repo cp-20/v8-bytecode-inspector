@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>V8 Bytecode Inspector</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="source-pane" aria-label="Source editor">
+        <div class="toolbar">
+          <div>
+            <h1>V8 Bytecode Inspector</h1>
+            <p>Inspect Ignition bytecode, runtime feedback hints, optimization, and deopt logs.</p>
+          </div>
+          <button id="runButton" class="run-button" type="button">
+            <span aria-hidden="true">▶</span>
+            Run
+          </button>
+        </div>
+
+        <label class="field-label" for="sampleSelect">Sample</label>
+        <select id="sampleSelect" class="sample-select"></select>
+
+        <label class="field-label" for="sourceEditor">JavaScript</label>
+        <textarea id="sourceEditor" spellcheck="false"></textarea>
+      </section>
+
+      <section class="inspector-pane" aria-label="Inspector">
+        <div class="status-line">
+          <span id="statusText">Ready</span>
+          <span id="summaryText"></span>
+        </div>
+
+        <div class="timeline" id="timeline" aria-label="Timeline"></div>
+
+        <div class="workspace">
+          <section class="bytecode-panel" aria-label="Bytecode">
+            <div class="panel-header">
+              <h2>Bytecode</h2>
+              <select id="functionSelect" class="function-select" aria-label="Function"></select>
+            </div>
+            <div id="bytecodeList" class="bytecode-list"></div>
+          </section>
+
+          <section class="detail-panel" aria-label="Details">
+            <div class="tabs" role="tablist">
+              <button class="tab active" data-tab="output" type="button">Output</button>
+              <button class="tab" data-tab="feedback" type="button">Feedback</button>
+              <button class="tab" data-tab="optimization" type="button">Optimization</button>
+              <button class="tab" data-tab="deopt" type="button">Deopt</button>
+              <button class="tab" data-tab="optimized" type="button">Optimized Code</button>
+              <button class="tab" data-tab="raw" type="button">Raw Log</button>
+            </div>
+            <pre id="detailContent" class="detail-content"></pre>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>
